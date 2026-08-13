@@ -42,6 +42,10 @@ python main.py \
 
 The complete configuration still uses the accepted-paper settings: a 5% annotation budget, five selection rounds, and an equal split between the base query strategy and ADA-CS. Dataset paths are configured through `DATASET.ROOT` in the corresponding YAML file.
 
+Source-model checkpoints are stored under `checkpoints/source/`. If the expected checkpoint is absent, the source model is trained and saved automatically; subsequent runs reuse it when `TRAINER.LOAD_FROM_CHECKPOINT` is enabled. Text logs are written under the directory passed through `--log`. The checkpoint and log directories are included only as empty placeholders, and generated files are excluded from Git.
+
+The image backbones use torchvision's ImageNet-pretrained weights. On the first run, the corresponding weights must therefore be available in the local PyTorch cache or downloadable from the internet.
+
 Examples for all supported datasets, DA methods, and query strategies are collected in `scripts/run_examples.sh`. For example:
 
 ```bash
@@ -55,4 +59,4 @@ Parts of the code organization and experimental pipeline were adapted from the o
 
 ## Release Status
 
-The codebase is currently being organized for reproducible public use. Datasets, checkpoints, and experiment logs are not included in the repository.
+The codebase is currently being organized for reproducible public use. Datasets, trained model weights, and experiment logs are not included in the repository.

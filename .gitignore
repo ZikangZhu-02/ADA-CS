@@ -3,8 +3,10 @@ dataset/datasets/
 data/*
 !data/image_list/
 !data/image_list/**
-checkpoints/
-log/
+checkpoints/*
+!checkpoints/.gitkeep
+log/*
+!log/.gitkeep
 
 # Python cache files
 __pycache__/
