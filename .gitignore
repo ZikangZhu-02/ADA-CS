@@ -1,0 +1,14 @@
+# Local datasets and generated experiment artifacts are intentionally excluded.
+dataset/datasets/
+checkpoints/
+log/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Common local editor and OS metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
