@@ -23,6 +23,10 @@ pip install torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorc
 pip install -r requirements.txt
 ```
 
+## Dataset Preparation
+
+Place datasets under `data/` so that their paths match the image lists included in this repository. MNIST and SVHN are downloaded automatically by torchvision. Detailed download links, directory layouts, and the required USAccident format are provided in [`docs/DATASETS.md`](docs/DATASETS.md).
+
 ## Quick Start
 
 Dataset-specific experiment settings are provided in `configs/`. The following example runs ADA-CS on the Office-31 W$\rightarrow$A task with MME, random query selection, and one random seed:
@@ -44,6 +48,10 @@ Examples for all supported datasets, DA methods, and query strategies are collec
 bash scripts/run_examples.sh office31 mme entropy 0
 bash scripts/run_examples.sh office31 dann CLUE 1
 ```
+
+## Acknowledgements
+
+Parts of the code organization and experimental pipeline were adapted from the open-source implementation of [LADA](https://github.com/tsun/LADA). We thank the authors for making their code publicly available.
 
 ## Release Status
 

@@ -1,5 +1,8 @@
 # Local datasets and generated experiment artifacts are intentionally excluded.
 dataset/datasets/
+data/*
+!data/image_list/
+!data/image_list/**
 checkpoints/
 log/
 
