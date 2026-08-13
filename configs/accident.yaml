@@ -1,5 +1,5 @@
 DATASET:
-#  ROOT: '/data/s2024104100/ADA-CS/Digits_DomainNet/data'
+  ROOT: 'data/USAccident'
   NAME: 'accident'
   SOURCE_DOMAINS: ['CA']
   TARGET_DOMAINS: ['OR','TN','PA','MN','MI','MO','NC','NY']

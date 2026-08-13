@@ -1,5 +1,5 @@
 DATASET:
-  ROOT: '/data/s2024104100/ADA-CS/Digits_DomainNet/data'
+  ROOT: 'data'
   NAME: 'digits'
   SOURCE_DOMAINS: ['mnist']
   TARGET_DOMAINS: ['mnist', 'svhn']

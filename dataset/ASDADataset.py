@@ -42,9 +42,10 @@ class ASDADataset:
         elif self.dataset in ["accident", "taxi"]:
             # Load full data
             if self.dataset == "accident":
-                X, y, _ = get_data("accident", self.domain, True, './dataset/datasets/Accident/')
+                X, y, _ = get_data("accident", self.domain, True, self.data_dir)
             elif self.dataset == "taxi":
-                X, y, _ = get_data("taxi", self.domain, True, f'./dataset/datasets/Taxi/{self.domain}_clean.csv')
+                domain_file = os.path.join(self.data_dir, f'{self.domain}_clean.csv')
+                X, y, _ = get_data("taxi", self.domain, True, domain_file)
                 # if self.domain == "nyc":
                 #     X, y, _ = get_data("taxi", "nyc", True, './datasets/Taxi/nyc_clean.csv')
                 # elif self.domain == "bog":
