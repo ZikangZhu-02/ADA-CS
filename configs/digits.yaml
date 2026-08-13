@@ -2,7 +2,7 @@ DATASET:
   ROOT: 'data'
   NAME: 'digits'
   SOURCE_DOMAINS: ['mnist']
-  TARGET_DOMAINS: ['mnist', 'svhn']
+  TARGET_DOMAINS: ['svhn']
   NUM_CLASS: 10
 
 MODEL:
@@ -10,36 +10,31 @@ MODEL:
     NAME: 'LeNet'
 
 DATALOADER:
+  NUM_WORKERS: 4
   BATCH_SIZE: 256
 
 OPTIM:
   NAME: 'Adam'
-#  NAME: 'Adadelta'
   ADAPT_LR: 0.00001
   SOURCE_LR: 0.2
   BASE_LR_MULT: 0.1
 
 TRAINER:
   MAX_EPOCHS: 40
-  TRAIN_ON_SOURCE : True
+  TRAIN_ON_SOURCE: True
   MAX_UDA_EPOCHS: 0
 
 ADA:
-  DA : 'ft'
-  AL : 'random'
-  ROUNDS : [8, 18, 28]
-#  ROUNDS: 5
-
-LADA:
-  S_K : 5
-  S_M : 10
-  A_K : 5
+  TASKS: [['mnist', 'svhn']]
+  DA: 'mme'
+  AL: 'random'
+  ROUNDS: [8, 18, 28]
+  BUDGET: 300
 
 ADA_CS:
-  RATIO : 0.5
-  CONF_RATIO : 0.5
+  RATIO: 0.1
+  CONF_RATIO: 0.5
   M: 10
   S_K: 10
 
-SEED: [0,1,2]  # 0,1,2,3,4 for five random experiments
-
+SEED: [0, 1, 2]

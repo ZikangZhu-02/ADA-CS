@@ -5,41 +5,37 @@ DATASET:
   TARGET_DOMAINS: ['clipart', 'painting', 'real', 'sketch']
   NUM_CLASS: 345
 
+MODEL:
+  BACKBONE:
+    NAME: 'ResNet50Fc'
+
 DATALOADER:
   NUM_WORKERS: 4
   BATCH_SIZE: 32
 
 OPTIM:
-#  NAME: 'Adadelta'
   NAME: 'Adam'
   SOURCE_LR: 0.1
-  BASE_LR_MULT: 0.1
   ADAPT_LR: 0.00002
-#  WD: 0.0001
+  BASE_LR_MULT: 0.1
 
 TRAINER:
   MAX_EPOCHS: 40
-  TRAIN_ON_SOURCE : True
+  TRAIN_ON_SOURCE: True
   MAX_UDA_EPOCHS: 20
 
 ADA:
-  DA : 'dann'
-  AL : 'random'
-  TASKS: [['clipart', 'painting'],['clipart', 'sketch'], ['painting', 'real'], ['sketch', 'painting']]
-#  TASKS: [['clipart', 'painting'],['clipart', 'sketch'], ['sketch', 'painting']]
-  ROUNDS : 5
+  TASKS: [['clipart', 'painting'], ['clipart', 'sketch'], ['painting', 'real'], ['sketch', 'painting']]
+  UDA: 'dann'
+  DA: 'mme'
+  AL: 'random'
+  ROUNDS: 5
   BUDGET: 0.1
 
-LADA:
-  S_K : 5
-  S_M : 10
-  A_K : 5
-
 ADA_CS:
-  RATIO : 0.5
-  CONF_RATIO : 0.5
+  RATIO: 0.5
+  CONF_RATIO: 0.5
   M: 20
   S_K: 20
 
-
-SEED: [1,2]   # 0,1,2,3,4 for five random experiments
+SEED: [0, 1, 2]

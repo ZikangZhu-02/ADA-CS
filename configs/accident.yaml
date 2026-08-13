@@ -2,7 +2,7 @@ DATASET:
   ROOT: 'data/USAccident'
   NAME: 'accident'
   SOURCE_DOMAINS: ['CA']
-  TARGET_DOMAINS: ['OR','TN','PA','MN','MI','MO','NC','NY']
+  TARGET_DOMAINS: ['OR', 'TN', 'NC']
   NUM_CLASS: 2
 
 MODEL:
@@ -10,37 +10,31 @@ MODEL:
     NAME: 'TabMLP'
 
 DATALOADER:
+  NUM_WORKERS: 4
   BATCH_SIZE: 512
 
 OPTIM:
   NAME: 'Adadelta'
-#  NAME: 'AdamW'
   ADAPT_LR: 0.01
   SOURCE_LR: 0.5
   BASE_LR_MULT: 0.1
 
 TRAINER:
   MAX_EPOCHS: 20
-  TRAIN_ON_SOURCE : True
+  TRAIN_ON_SOURCE: True
   MAX_UDA_EPOCHS: 0
 
 ADA:
-  TASKS: [['CA','OR'],['CA','TN'],['CA','NC'],['CA','NY']]
-  DA : 'ft'
-  AL : 'random'
-#  ROUNDS : [10, 12, 14, 16, 18]
-#  ROUNDS: 5
-  BUDGET: 0.05
-LADA:
-  S_K : 5
-  S_M : 10
-  A_K : 5
+  TASKS: [['CA', 'OR'], ['CA', 'TN'], ['CA', 'NC']]
+  DA: 'mme'
+  AL: 'random'
+  ROUNDS: [0, 9]
+  BUDGET: 0.1
 
 ADA_CS:
-  RATIO : 0.5
-  CONF_RATIO : 0.5
+  RATIO: 0.5
+  CONF_RATIO: 0.5
   M: 10
   S_K: 10
 
-SEED: [0,1]  # 0,1,2,3,4 for five random experiments
-
+SEED: [0, 1, 2]

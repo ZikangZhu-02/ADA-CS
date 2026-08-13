@@ -10,15 +10,11 @@ Active Domain Adaptation (ADA) enhances transfer learning by selecting the most 
 
 ## Environment
 
-The accepted-paper code was developed and validated with the following environment:
-
 - Python 3.8.20
-- PyTorch 2.4.1 with CUDA 12.1 (`torch==2.4.1+cu121`)
+- PyTorch 2.4.1 (CUDA 12.1)
 - torchvision 0.19.1
-- NVIDIA driver 580.159.03
-- Two NVIDIA GeForce RTX 4090 D GPUs
 
-The package versions in `requirements.txt` reproduce the Python environment used for the final experiments. A GPU-specific PyTorch build should be selected according to the local CUDA and driver setup. For the environment above, it can be installed with:
+Other dependencies are listed in `requirements.txt`.
 
 ```bash
 conda create -n ada-cs python=3.8.20
@@ -27,7 +23,27 @@ pip install torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorc
 pip install -r requirements.txt
 ```
 
-The second `pip` command will keep the already installed compatible PyTorch build and install the remaining pinned dependencies.
+## Quick Start
+
+Dataset-specific experiment settings are provided in `configs/`. The following example runs ADA-CS on the Office-31 W$\rightarrow$A task with MME, random query selection, and one random seed:
+
+```bash
+python main.py \
+  --cfg configs/office31.yaml \
+  --gpu 0 \
+  --log log/office31/quickstart \
+  ADA.TASKS "[['webcam','amazon']]" \
+  SEED "[0]"
+```
+
+The complete configuration still uses the accepted-paper settings: a 5% annotation budget, five selection rounds, and an equal split between the base query strategy and ADA-CS. Dataset paths are configured through `DATASET.ROOT` in the corresponding YAML file.
+
+Examples for all supported datasets, DA methods, and query strategies are collected in `scripts/run_examples.sh`. For example:
+
+```bash
+bash scripts/run_examples.sh office31 mme entropy 0
+bash scripts/run_examples.sh office31 dann CLUE 1
+```
 
 ## Release Status
 
