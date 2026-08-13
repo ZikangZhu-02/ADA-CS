@@ -368,20 +368,16 @@ class SamplingStrategy:
                 print(f"LR failed: {e}, using uniform weights")
                 w_density_all = torch.ones(len(all_embs))
         view_static(w_density_all, "weight")
-        real_weight = self.compute_real_weight(all_embs)
-        view_static(real_weight, "real_weight")
-        # 构建train_idxs与weight之间的映射关系
-        # css, _, _ = self.compute_css_score(self.model, w_density_all)
-        # css, _, _ = self.compute_ce_css_score(self.model, w_density_all)
-        # plot_weight_correlation(w_density_all, real_weight)
-        # real_css, _, _ = self.compute_real_css(self.model, real_weight)
-        real_css, _, _ = self.compute_real_css_byclass(self.model, real_weight)
-        # css = 0.0
+        oracle_css = None
+        if self.cfg.ADA_CS.EVAL_ORACLE_CSS:
+            real_weight = self.compute_real_weight(all_embs)
+            view_static(real_weight, "real_weight")
+            oracle_css, _, _ = self.compute_real_css_byclass(self.model, real_weight)
+            print(f"the value of real_css is {oracle_css}")
+
         # proxy_css = self.compute_pc_ew_bvsb_proxy(w_density_all, entropies, all_probs, pseudo_labels)
         proxy_css = 1e-5
-        # print(f"the value of css is {css}")
-        print(f"the value of real_css is {real_css}")
-        return real_css, proxy_css, w_density_all
+        return oracle_css, proxy_css, w_density_all
 
 
     def update(self, idxs_lb):

@@ -116,6 +116,7 @@ _C.ADA_CS.S_PROP_ITER = 1
 _C.ADA_CS.S_PROP_COEF = 1.0
 _C.ADA_CS.USE_ALIGN = True
 _C.ADA_CS.USE_LABEL = True
+_C.ADA_CS.EVAL_ORACLE_CSS = False
 
 
 ###########################

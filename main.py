@@ -117,7 +117,8 @@ def run_active_adaptation(cfg, source_model, src_dset, num_classes, device):
             idxs = sampling_strategy.query(curr_budget, epoch)
             idxs_lb[idxs] = True
             print(sum(idxs_lb))
-            logging.info(f"css for this epoch is {css}")
+            if css is not None:
+                logging.info(f"css for this epoch is {css}")
             if curr_budget_cs > 0:
                 logging.info('Selecting instances with ADA_CS...')
                 # 在query_cs中会将第一步选样更新至idxs_lb中
@@ -145,8 +146,9 @@ def run_active_adaptation(cfg, source_model, src_dset, num_classes, device):
 
             target_accs[curr_budget + curr_budget_cs + used_budget].append(test_perf)
 
-    css, _, _ = sampling_strategy.calculate_weight_css()
-    logging.info(f"css for this epoch is {css}")
+    if cfg.ADA_CS.EVAL_ORACLE_CSS:
+        css, _, _ = sampling_strategy.calculate_weight_css()
+        logging.info(f"css for this epoch is {css}")
     logging.info("\n{}".format(target_accs))
 
     return target_accs
