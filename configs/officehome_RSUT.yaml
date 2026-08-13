@@ -1,5 +1,5 @@
 DATASET:
-  ROOT: '/data/s2024104100/ADA-CS/Office-Home/data'
+  ROOT: 'data'
   NAME: 'officehome_RSUT'
   SOURCE_DOMAINS: ['Clipart_RS', 'Product_RS', 'RealWorld_RS']
   TARGET_DOMAINS: ['Clipart_UT', 'Product_UT', 'RealWorld_UT']

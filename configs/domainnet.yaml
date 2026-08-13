@@ -1,5 +1,5 @@
 DATASET:
-  ROOT: '/data/s2024104100/ADA-CS/Digits_DomainNet/data/DomainNet-cleaned'
+  ROOT: 'data'
   NAME: 'domainnet'
   SOURCE_DOMAINS: ['clipart', 'painting', 'real', 'sketch']
   TARGET_DOMAINS: ['clipart', 'painting', 'real', 'sketch']

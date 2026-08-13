@@ -1,5 +1,5 @@
 DATASET:
-  ROOT: '/data/s2024104100/ADA-CS/Office-Home/data'
+  ROOT: 'data'
   NAME: 'office31'
   SOURCE_DOMAINS: ['webcam', 'amazon', 'dslr']
   TARGET_DOMAINS: ['webcam', 'amazon', 'dslr']
